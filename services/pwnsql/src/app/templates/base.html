@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PG Commons{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg width="32" height="34" viewBox="0 0 32 34" fill="currentColor" aria-hidden="true">
+      <path d="M1 7v20q15 12 30 0V7Z"/><ellipse cx="16" cy="7" rx="15" ry="6"/>
+      <path d="M1 8q15 12 30 0M1 17q15 12 30 0" fill="none" stroke="#cefa79" stroke-width="2.5"/>
+    </svg>PG Commons
+  </a>
+  <nav>
+    {% if session.user_id %}<a href="/dashboard">Dashboard</a><a class="outline" href="/logout">Log out</a>
+    {% else %}<a class="outline" href="/login">Log in</a>{% endif %}
+  </nav>
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKUDik Control Panel</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div id="app" class="app-shell hidden">
+    <aside>
+      <div class="side-brand"><strong>SKUDik</strong></div>
+      <nav id="nav">
+        <button data-view="overview" class="active">Overview</button>
+        <button data-view="cameras">Cams</button>
+        <button data-view="access">Devices</button>
+        <button data-view="students">Students</button>
+      </nav>
+      <button id="logout" class="logout">Sign out</button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="profile">
+          <img id="profileAvatar" class="profile-avatar hidden" alt="Operator avatar">
+          <span class="profile-copy"><strong id="displayName">Operator</strong><small id="userRole">OPERATOR</small></span>
+          <button id="openProfile" class="ghost">Profile</button>
+        </div>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <section class="panel overview-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">Video monitoring</p><h3>Campus cams</h3></div>
+            <button data-jump="cameras" class="ghost">View all cams</button>
+          </div>
+          <div id="overviewFeeds" class="feed-grid compact"></div>
+        </section>
+      </section>
+
+      <section id="view-cameras" class="view">
+        <div class="view-head">
+          <div><p>Video monitoring</p><h3>Cams</h3></div>
+          <button id="openAddCamera" class="primary small">Add camera</button>
+        </div>
+        <div id="cameraFeeds" class="feed-grid"></div>
+      </section>
+
+      <section id="view-access" class="view">
+        <div class="view-head">
+          <div><p>Access control and peripherals</p><h3>Devices</h3></div>
+          <button id="openAddUnit" class="primary small">Add device</button>
+        </div>
+        <div class="panel table-panel">
+          <table>
+            <thead><tr><th>ID</th><th>Device</th><th>Type</th><th>Zone</th><th>Action</th></tr></thead>
+            <tbody id="unitRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-students" class="view">
+        <div class="view-head directory-head">
+          <div><p>Campus directory</p><h3>Students</h3></div>
+          <input id="studentSearch" class="search-input" type="search" placeholder="Search students">
+        </div>
+        <div id="studentGrid" class="directory-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="profileDialog">
+    <form id="profileForm" method="dialog">
+      <p class="eyebrow">Account settings</p>
+      <h3>Profile</h3>
+      <label>Display name<input name="displayName" required maxlength="120"></label>
+      <label>Avatar<input name="avatar" type="file" accept="image/png,image/jpeg"></label>
+      <p class="upload-note">PNG or JPEG, up to 2 MB.</p>
+      <div class="dialog-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" value="default">Save profile</button>
+      </div>
+      <div id="profileFormError" class="form-error"></div>
+    </form>
+  </dialog>
+
+  <dialog id="unitDialog">
+    <form id="unitForm" method="dialog">
+      <p class="eyebrow">Device registry</p>
+      <h3 id="dialogTitle">Add device</h3>
+      <label>Name<input name="label" required placeholder="West entrance camera"></label>
+      <label>Type<select name="type"><option value="camera">Camera</option><option value="door">Door</option><option value="reader">Reader</option><option value="barrier">Barrier</option></select></label>
+      <label>Address<input name="address" required placeholder="http://192.0.2.10/mjpeg"></label>
+      <label>Zone<input name="zone" required placeholder="West entrance"></label>
+      <label>Preview media<input name="preview" type="file" accept="video/mp4,image/png,image/jpeg"></label>
+      <p class="upload-note">MP4, PNG or JPEG, up to 8 MB.</p>
+      <div class="dialog-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" value="default">Add to registry</button>
+      </div>
+      <div id="unitFormError" class="form-error"></div>
+    </form>
+  </dialog>
+
+  <dialog id="studentDialog">
+    <form id="studentForm" method="dialog">
+      <p class="eyebrow">Campus directory</p>
+      <h3>Edit student</h3>
+      <input type="hidden" name="id">
+      <label>Full name<input name="fullName" required maxlength="120"></label>
+      <label>Class<input name="cohort" required maxlength="48"></label>
+      <label>Email<input name="email" type="email" required maxlength="190"></label>
+      <label>Phone<input name="phone" maxlength="40"></label>
+      <label>Avatar<input name="image" type="file" accept="image/png,image/jpeg"></label>
+      <p id="studentUploadNote" class="upload-note">PNG or JPEG, up to 2 MB.</p>
+      <div class="dialog-actions">
+        <button class="ghost" value="cancel">Cancel</button>
+        <button class="primary" value="default">Save profile</button>
+      </div>
+      <div id="studentFormError" class="form-error"></div>
+    </form>
+  </dialog>
+
+  <input id="previewFileInput" class="hidden" type="file" accept="video/mp4,image/png,image/jpeg">
+  <div id="toast" class="toast"></div>
+  <script src="/panel.js"></script>
+</body>
+</html>

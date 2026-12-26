@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Register' if register else 'Log in' }} · PG Commons{% endblock %}
+{% block content %}
+<section class="card auth">
+  <small>PG Commons</small>
+  <h1>{{ 'Create an account' if register else 'Log in' }}</h1>
+  <form method="post">
+    <label>Username<input name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,32}" value="{{ request.form.username }}" required autofocus></label>
+    {% if register %}<span>3–32 letters, digits or underscores</span>{% endif %}
+    <label>Password<input type="password" name="password" minlength="6" autocomplete="{{ 'new' if register else 'current' }}-password" required></label>
+    {% if register %}<span>At least 6 characters</span>{% endif %}
+    <button>{{ 'Create database' if register else 'Log in' }} &nbsp; →</button>
+  </form>
+  {% if register %}Already registered? <a href="/login">Log in</a>
+  {% else %}New here? <a href="/register">Create an account</a>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero roulette-hero">
+  <span class="hero-kicker">★ ХАЙП-ЗОНА 2003 ★</span>
+  <h1>🎰 СЛОТЫ <span class="glow-text">777</span> 🎰</h1>
+  <p class="hero-text">Крути барабаны за пикмикоины и выбивай подсказки на полимаркет!</p>
+  <div class="balance big-balance">Баланс: <strong>{{ balance }} PMC</strong></div>
+</section>
+
+<div class="roulette-machine">
+  <div class="machine-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="mini-reels">
+    {% for symbol in symbols[:3] %}
+      <span class="reel-mini">{{ symbol }}</span>
+    {% endfor %}
+  </div>
+  <div class="machine-label">✨ pickme lucky slot 777 ✨</div>
+</div>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    {% for symbol in symbols %}<span>{{ symbol }}</span>{% endfor %}
+    {% for symbol in symbols %}<span>{{ symbol }}</span>{% endfor %}
+  </div>
+</div>
+
+<section class="panel spin-panel">
+  <h2>🎯 ВЫБЕРИ СПЛЕТНЮ ДЛЯ ДЖЕКПОТА</h2>
+  <form method="post" action="{{ url_for('spin_page') }}" class="spin-form">
+    <label for="event_id">Событие</label>
+    <select id="event_id" name="event_id" required>
+      {% for ev in events %}
+        <option value="{{ ev.id }}">{{ ev.question }}</option>
+      {% else %}
+        <option value="" disabled>Нет активных событий</option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="button spin-button" type="submit"><span class="spin-button-icon">🎰</span> Крутить</button>
+    </div>
+  </form>
+</section>
+
+<div class="rules-grid">
+  <div class="rule-card">
+    <span class="rule-icon">💸</span>
+    <strong>{{ spin_cost }} PMC</strong>
+    <span>ЦЕНА СПИНА</span>
+  </div>
+  <div class="rule-card">
+    <span class="rule-icon">✌️</span>
+    <strong>+{{ small_win }} PMC</strong>
+    <span>ДВА ОДИНАКОВЫХ</span>
+  </div>
+  <div class="rule-card">
+    <span class="rule-icon">👑</span>
+    <strong>+{{ jackpot_win }} PMC</strong>
+    <span>JACKPOT</span>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>📜 МОИ СПИНЫ</h2>
+  {% if history %}
+  <div class="history-list">
+    {% for item in history %}
+    <div class="history-item{% if item.jackpot %} history-jackpot{% endif %}">
+      <div class="history-reels">
+        {% for symbol in item.reels %}<span>{{ symbol }}</span>{% endfor %}
+      </div>
+      <div class="history-question">{{ item.question }}</div>
+      {% if item.jackpot %}
+        <span class="badge badge-jackpot">JACKPOT</span>
+      {% else %}
+        <span class="badge badge-plain">мимо</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Спинов ещё не было — самое время крутануть! 🎰</p>
+  {% endif %}
+</section>
+
+<script>
+  (function () {
+    var form = document.querySelector(".spin-form");
+    var reels = document.querySelector(".mini-reels");
+    if (!form || !reels) {
+      return;
+    }
+    var spinning = false;
+    form.addEventListener("submit", function (event) {
+      if (spinning) {
+        return;
+      }
+      event.preventDefault();
+      spinning = true;
+      reels.classList.add("spinning");
+      window.setTimeout(function () {
+        form.submit();
+      }, 900);
+    });
+  })();
+</script>
+{% endblock %}

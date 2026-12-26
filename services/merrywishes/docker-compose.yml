@@ -1,0 +1,24 @@
+services:
+  merrywishes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: merrywishes:release
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${MERRYWISHES_PORT:-1337}:1337"
+    volumes:
+      - merrywishes-data:/app/data
+
+  cleaner:
+    image: merrywishes:release
+    depends_on:
+      - merrywishes
+    restart: unless-stopped
+    volumes:
+      - merrywishes-data:/data
+    command: ["/usr/local/bin/cleaner.sh"]
+
+volumes:
+  merrywishes-data:

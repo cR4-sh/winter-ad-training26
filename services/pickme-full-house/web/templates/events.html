@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <div>
+    <span class="hero-kicker">★ LIVE-СТАВКИ НА ЧУЖИЕ ЖИЗНИ★</span>
+    <h1>💬 ПОЛИМАРКЕТ 💬</h1>
+  </div>
+  <a class="button" href="{{ url_for('create_event_page') }}">✨ ЗАМУТИТЬ СПЛЕТНЮ ✨</a>
+</div>
+
+{% if events %}
+<ul class="event-list">
+  {% for ev in events %}
+  <li class="event-item {% if ev.status == 'resolved' %}event-resolved{% else %}event-active{% endif %}">
+    <div class="event-head">
+      <a class="event-question" href="{{ url_for('event_page', event_id=ev.id) }}">{{ ev.question }}</a>
+      {% if ev.status == 'resolved' %}
+        <span class="badge badge-done">RESULT • {{ ev.resolved_outcome }}</span>
+      {% else %}
+        <span class="badge badge-live">LIVE</span>
+      {% endif %}
+    </div>
+    <div class="event-info">ID: <code>{{ ev.id }}</code></div>
+    <div class="event-info">Автор: <strong>{{ ev.author }}</strong></div>
+    <div class="event-info">Дедлайн: <strong>{{ ev.deadline }}</strong></div>
+    <div class="pool-mini">
+      <div class="pool-mini-head">
+        <span>YES · {{ ev.pool_yes }} PMC · {{ ev.yes_chance }}%</span>
+        <span>NO · {{ ev.pool_no }} PMC · {{ ev.no_chance }}%</span>
+      </div>
+      <div class="pool-mini-bar">
+        <span class="pool-mini-yes" style="width: {{ ev.yes_chance }}%"></span>
+        <span class="pool-mini-no" style="width: {{ ev.no_chance }}%"></span>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+  <div class="empty-emoji">💅</div>
+  <p class="muted">Пока нет сплетен... Замути первую — пусть весь чат гудит! 💅</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+services:
+  db:
+    build: ./db
+    image: pwnsql-db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - pki:/pki
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/var/run/postgresql", "-U", "postgres", "-d", "control"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: ./src
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - pki:/pki
+    ports:
+      - "8000:8000"
+
+  cleaner:
+    image: pwnsql-db
+    command: cleaner.sh
+    user: postgres
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - pgdata:/var/lib/postgresql/data:ro
+
+volumes:
+  pgdata:
+  pki:

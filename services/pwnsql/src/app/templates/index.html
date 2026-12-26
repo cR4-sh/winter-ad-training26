@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <small class="online">PostgreSQL 16 &nbsp; / &nbsp; {{ count }} database{{ 's' if count != 1 }}</small>
+    <h1>Shared cluster.<br><em>Your database.</em></h1>
+    <p>Get your own PostgreSQL database and role. Log in with a client certificate — there is no password to remember.</p>
+    {% if session.user_id %}<a class="button" href="/dashboard">Open dashboard &nbsp; →</a>
+    {% else %}<a class="button" href="/register">Create database &nbsp; →</a>{% endif %}
+  </div>
+  <svg class="diagram" viewBox="0 0 480 380" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.2" fill="#bacdc0" stroke="none"/></pattern>
+      <g id="disk">
+        <path d="M-112 0v41a112 45 0 0 0 224 0V0" fill="currentColor"/>
+        <ellipse rx="112" ry="45" fill="inherit"/>
+        <path d="M-91 35v10m9-6v10m9-6v10" stroke="#699d86"/>
+        <circle cx="75" cy="47" r="5" fill="#cefa79"/><circle cx="89" cy="41" r="5" fill="#cefa79"/>
+      </g>
+      <rect id="node" x="-29" y="-29" width="58" height="58" rx="14" fill="#fff"/>
+    </defs>
+    <rect width="480" height="380" fill="url(#dots)" stroke="none"/>
+    <path d="M64 87v49l86 43m170-44 97-49V52M85 313l104-52m120-36 104 52v39" stroke="#41816a" stroke-dasharray="6 5"/>
+    <ellipse cx="240" cy="293" rx="116" ry="46" fill="#d9e8dc" stroke="none"/>
+    <use href="#disk" x="240" y="214" fill="#fafff2"/><use href="#disk" x="240" y="151" fill="#fafff2"/>
+    <use href="#disk" x="240" y="76" fill="#cefa79"/>
+    <ellipse cx="240" cy="76" rx="93" ry="32" stroke="#8aba48" stroke-width="1.5"/>
+    <path d="m219 65 21 11-21 11m20 1h23" stroke-width="5"/>
+    <g transform="translate(64 76)"><use href="#node"/><circle cx="6" cy="-6" r="8"/><path d="m0 0-14 14m4-4 5 5m0-10 4 4"/></g>
+    <g transform="translate(413 307)"><use href="#node"/><circle r="14"/><path d="M0-9V0l7 4"/></g>
+    <g fill="#cefa79"><circle cx="417" cy="52" r="7"/><circle cx="85" cy="313" r="7"/></g>
+  </svg>
+</section>
+<section class="features">
+  <article><small>01 / Access</small><h2>Certificate login</h2>Download your client certificate and connect with one string.</article>
+  <article><small>02 / Rotation</small><h2>Rotate &amp; revoke</h2>Rotate your certificate at any time. Every previous one is revoked immediately.</article>
+  <article><small>03 / Diagnostics</small><h2>Read-only SQL</h2>Run a query from your dashboard and inspect the results as JSON rows.</article>
+</section>
+{% endblock %}

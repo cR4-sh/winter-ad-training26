@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero chairs-hero">
+  <span class="hero-kicker">★ ШОУ НА ВЫЖИВАНИЕ★</span>
+  <h1>🪑 <span class="glow-text">СТУЛЬЯ</span> 🪑</h1>
+  <p class="hero-text">Раунд <strong>#{{ state.round_id }}</strong>. Садись, милаш, и выживай! Меняй выбор до конца раунда. Выжил — <strong>+{{ survival_reward }} PMC</strong>, накололся — <strong>−{{ prick_penalty }} PMC</strong>!</p>
+  <div class="round-countdown" id="round-countdown" data-remaining="{{ state.remaining_seconds }}">
+    ⏳ До конца раунда: <strong id="countdown-value">{{ state.remaining_display }}</strong>
+  </div>
+</section>
+
+<div class="chairs-stage">
+  {% for chair, count in state.counts.items() %}
+  <div class="chair-card {% if chair == 1 %}chair-one{% else %}chair-two{% endif %}{% if state.my_chair == chair %} chair-mine{% endif %}">
+    <div class="chair-emoji" aria-hidden="true">🪑</div>
+    <div class="chair-title">СТУЛ {{ chair }}</div>
+    {% if state.my_chair == chair %}
+      <span class="badge badge-mine">ТЫ ЗДЕСЬ ✨</span>
+    {% endif %}
+    <div class="chair-count">{{ count }}</div>
+    <div class="chair-bar"><span style="width: {{ state.shares[chair] }}%"></span></div>
+    <form method="post" action="{{ url_for('sit_page') }}">
+      <input type="hidden" name="chair" value="{{ chair }}">
+      <button class="button chair-button" type="submit">
+        {% if state.my_chair == chair %}💖 ОСТАТЬСЯ ЗДЕСЬ{% else %}🔥 СЕСТЬ СЮДА{% endif %}
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="stat-row chair-status">
+  <div class="stat-chip">🎯 Ваш выбор: <strong>{% if state.my_chair %}стул {{ state.my_chair }}{% else %}ещё не выбран{% endif %}</strong></div>
+  <div class="stat-chip">🏆 Пережито раундов: <strong>{{ state.survived }}</strong></div>
+  <div class="stat-chip">💥 Проиграно раундов: <strong>{{ state.pricked }}</strong></div>
+  <div class="stat-chip">👑 Бейдж: <strong>{{ state.badge }}</strong></div>
+  <div class="stat-chip">💰 Награда за выживание: <strong>+{{ survival_reward }} PMC</strong></div>
+  <div class="stat-chip">💸 Штраф за проигрыш: <strong>−{{ prick_penalty }} PMC</strong></div>
+</div>
+
+<section class="panel">
+  <h2>📜 ЛЕТОПИСЬ РАУНДОВ</h2>
+  {% if state.history %}
+  <div class="round-history">
+    {% for item in state.history %}
+    <div class="round-card">
+      <div class="round-id">Раунд #{{ item.round_id }}</div>
+      <span class="spike-badge">⚡ Пика: стул {{ item.spike_chair }}</span>
+      <div class="round-stats">
+        <span>💥 {{ item.pricked }} накололись</span>
+        <span>😎 {{ item.survived }} выжили</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Завершённых раундов пока нет — стань первым сидельцем! 🪑</p>
+  {% endif %}
+</section>
+
+{% if state.last_result %}
+<div class="round-result-overlay" id="round-result-overlay" data-round="{{ state.round_id }}" hidden>
+  <div class="round-result-card">
+    <span class="hero-kicker">💥 РАУНД #{{ state.last_result.round_id }} ЗАВЕРШЁН 💥</span>
+    <h2>ПИКА НА СТУЛЕ {{ state.last_result.spike_chair }}!</h2>
+    <div class="result-chairs">
+      {% for chair, count in state.last_result.counts.items() %}
+      <div class="result-chair {% if chair == state.last_result.spike_chair %}result-spike{% else %}result-safe{% endif %}">
+        <div class="result-chair-emoji">🪑</div>
+        {% if chair == state.last_result.spike_chair %}
+          <div class="spike-burst" aria-hidden="true">⚡ 💥 ⚡</div>
+          <div class="result-chair-title">СТУЛ {{ chair }}</div>
+          <div class="spike-label">⚡ ПИКА! ⚡</div>
+          <div class="result-stat">💥 {{ state.last_result.pricked }} накололись · 💸 −{{ prick_penalty }} PMC</div>
+        {% else %}
+          <div class="safe-burst" aria-hidden="true">😎 ✨ 👑</div>
+          <div class="result-chair-title">СТУЛ {{ chair }}</div>
+          <div class="safe-label">😎 ВЫЖИЛИ!</div>
+          <div class="result-stat">🎉 {{ state.last_result.survived }} выжили · 💰 +{{ survival_reward }} PMC</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <button class="button" type="button" id="close-round-result">💖 ПОНЯТНО 💖</button>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  (function () {
+    var holder = document.getElementById("round-countdown");
+    var value = document.getElementById("countdown-value");
+    if (!holder || !value) {
+      return;
+    }
+    var remaining = parseInt(holder.getAttribute("data-remaining"), 10);
+    if (isNaN(remaining)) {
+      return;
+    }
+    function render() {
+      var minutes = Math.floor(remaining / 60);
+      var seconds = remaining % 60;
+      value.textContent = (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+    }
+    render();
+    var timer = window.setInterval(function () {
+      remaining -= 1;
+      if (remaining <= 0) {
+        remaining = 0;
+        render();
+        window.clearInterval(timer);
+        window.location.reload();
+        return;
+      }
+      render();
+    }, 1000);
+  })();
+
+  (function () {
+    var overlay = document.getElementById("round-result-overlay");
+    if (!overlay) {
+      return;
+    }
+    var roundId = overlay.getAttribute("data-round");
+    var storageKey = "chairs-result-" + roundId;
+    if (window.sessionStorage.getItem(storageKey)) {
+      overlay.remove();
+      return;
+    }
+    window.sessionStorage.setItem(storageKey, "1");
+    overlay.hidden = false;
+    function closeOverlay() {
+      overlay.remove();
+    }
+    var closeButton = document.getElementById("close-round-result");
+    if (closeButton) {
+      closeButton.addEventListener("click", closeOverlay);
+    }
+    window.setTimeout(closeOverlay, 6500);
+  })();
+</script>
+{% endblock %}

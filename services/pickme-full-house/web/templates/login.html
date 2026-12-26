@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-mascot" aria-hidden="true">🎀</div>
+  <span class="hero-kicker">★ ТОЛЬКО ДЛЯ НЯШЕК ★</span>
+  <h1>💖 ВХОД В КАВАЙ-КЛУБ 💖</h1>
+  <form method="post" action="{{ url_for('login') }}" class="form">
+    <label for="user">💖 Имя игрока</label>
+    <input id="user" name="user" required autocomplete="username" maxlength="{{ username_max }}" placeholder="твоё имечко">
+
+    <label for="pwd">🤫 Секретный парольчик</label>
+    <input id="pwd" name="pwd" type="password" required autocomplete="current-password" placeholder="твой секретик">
+
+    <div class="actions">
+      <button class="button" type="submit">💖 ВОЙТИ 💖</button>
+      <a class="button secondary" href="{{ url_for('register') }}">🎀 РЕГИСТРАЦИЯ 🎀</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

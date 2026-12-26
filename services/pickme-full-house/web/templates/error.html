@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero error-hero">
+  <span class="hero-kicker">★ УПС-С-С ★</span>
+  <h1>😿 ОЙ-ОЙ! ОШИБКА {{ code }}</h1>
+  <p class="hero-text">{{ message }}</p>
+  <p>
+    <a class="button" href="{{ url_for('lobby') if agent else url_for('login') }}">💖 НА ГЛАВНУЮ 💖</a>
+  </p>
+</section>
+{% endblock %}

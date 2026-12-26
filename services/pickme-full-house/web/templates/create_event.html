@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="hero-kicker">★ НОВАЯ ТЕМА ДЛЯ ЧАТА ★</span>
+  <h1>🍒 ЗАМУТИ СПЛЕТНЮ 🍒</h1>
+</section>
+
+<section class="panel">
+  <form method="post" action="{{ url_for('create_event_page') }}" class="form">
+    <label for="question">💬 Вопрос-сплетня (до {{ question_max }} символов)</label>
+    <textarea id="question" name="question" required placeholder="Правда ли, что...">{{ form.get('question', '') }}</textarea>
+
+    <label for="outcome">🔮 Истинный исход</label>
+    <select id="outcome" name="outcome">
+      <option value="YES"{% if form.get('outcome', 'YES') == 'YES' %} selected{% endif %}>YES</option>
+      <option value="NO"{% if form.get('outcome', 'YES') == 'NO' %} selected{% endif %}>NO</option>
+    </select>
+
+    <label for="metadata">🎁 Дополнительная информация о сплетне</label>
+    <textarea id="metadata" name="metadata" placeholder="секретик для джекпота...">{{ form.get('metadata', '') }}</textarea>
+
+    <div class="actions">
+      <button class="button" type="submit">💖 СОЗДАТЬ СПЛЕТНЮ 💖</button>
+      <a class="button secondary" href="{{ url_for('events_page') }}">💕 Назад к сплетням</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

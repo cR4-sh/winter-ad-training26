@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="hero-kicker">★ СЕКРЕТНЫЕ ДАННЫЕ ★</span>
+  <h1>🔮 ОРАКУЛ ДЛЯ АВТОРА 🔮</h1>
+  <p class="hero-text">{{ event.question }}</p>
+  <div class="stat-row">
+    <span class="stat-chip">Автор: <strong>{{ event.author }}</strong></span>
+    <span class="stat-chip">Дедлайн: <strong>{{ event.deadline }}</strong></span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>✨ РАСШИФРОВКА ✨</h2>
+  <pre id="oracle-meta">outcome: {{ outcome }}
+meta: {{ meta }}</pre>
+</section>
+
+<p><a class="button secondary" href="{{ url_for('event_page', event_id=event.id) }}">← К событию</a></p>
+{% endblock %}

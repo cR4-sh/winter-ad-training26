@@ -1,0 +1,38 @@
+name: guzlo
+
+services:
+  database:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: skudik
+      MARIADB_USER: skudik
+      MARIADB_PASSWORD: 9f6d686d9264b13c
+      MARIADB_ROOT_PASSWORD: 55c1fdc8350aa951bd7b6df5
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - database_state:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/10-skudik.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 2s
+      retries: 25
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      DATABASE_DSN: skudik:9f6d686d9264b13c@tcp(database:3306)/skudik?parseTime=true&charset=utf8mb4
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    tmpfs:
+      - /var/lib/skudik
+    restart: unless-stopped
+
+volumes:
+  database_state:

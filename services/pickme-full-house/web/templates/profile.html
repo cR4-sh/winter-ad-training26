@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero profile-hero">
+  <span class="hero-kicker">★ ЛИЧНАЯ КАРТОЧКА ★</span>
+  <h1>💖 {{ username }} 💖</h1>
+</section>
+
+<div class="profile-layout">
+  <div class="profile-avatar" aria-hidden="true">🎀</div>
+  <dl class="profile">
+    <dt>Баланс</dt>
+    <dd>{{ balance }} PMC</dd>
+    <dt>Пережито раундов стульев</dt>
+    <dd>{{ survived }}</dd>
+    <dt>Проиграно раундов стульев</dt>
+    <dd>{{ pricked }}</dd>
+    <dt>Косметический бейдж</dt>
+    <dd>{{ badge }}</dd>
+  </dl>
+</div>
+
+<section class="panel">
+  <h2>💎 РАСКРЫТЬ СЕКРЕТИК</h2>
+  <form method="post" action="{{ url_for('buy_flag_page') }}" class="form">
+    <label for="event_id">Событие</label>
+    <select id="event_id" name="event_id" required>
+      {% for ev in events %}
+        <option value="{{ ev.id }}">{{ ev.question }}</option>
+      {% else %}
+        <option value="" disabled>Нет активных событий</option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="button" type="submit">💸 Купить флаг за {{ flag_price }} PMC</button>
+    </div>
+  </form>
+
+  {% if purchased_meta is not none %}
+  <h2>✨ ФЛАГ СОБЫТИЯ «{{ purchased_question }}» ✨</h2>
+  <pre id="purchased-meta">{{ purchased_meta }}</pre>
+  {% endif %}
+</section>
+
+<p class="profile-back"><a class="button secondary" href="{{ url_for('lobby') }}">🏠 В ЛОББИ</a></p>
+{% endblock %}

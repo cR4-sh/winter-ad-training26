@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · PG Commons{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="card connection">
+  <div class="uri"><code>{{ uri }}</code><button class="outline" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy</button></div>
+  <form class="row" method="post" action="/rotate">
+    <a class="button" href="/creds.zip" download>↓ &nbsp; Download credentials</a>
+    <input name="hostname" aria-label="Hostname" placeholder="Hostname (optional)">
+    <button class="outline">Rotate certificate</button>
+  </form>
+</section>
+<section id="diagnostics" class="card">
+  <h2>Diagnostics</h2>
+  <form method="post" action="/diagnostics#diagnostics">
+    <textarea name="sql" aria-label="Read-only SQL" rows="3" required>{{ request.form.get('sql', 'SELECT current_database();') }}</textarea>
+    <button>Run query &nbsp; →</button>
+  </form>
+  {% if result is not none %}<pre>{{ result }}</pre>{% endif %}
+</section>
+{% endblock %}

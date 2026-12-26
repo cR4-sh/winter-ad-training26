@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero result-hero{% if jackpot %} hero-jackpot{% endif %}">
+  <span class="hero-kicker">{% if jackpot %}★ НЯШНЫЙ ДЖЕКПОТ ★{% else %}★ РЕЗУЛЬТАТ СПИНА ★{% endif %}</span>
+  <h1>{% if jackpot %}🎉 ДЖЕКПОТ! 🎉{% elif small_win %}✌️ Есть совпадение! ✌️{% else %}💅 Почти получилось! 💅{% endif %}</h1>
+</section>
+
+<div class="slot-machine{% if jackpot %} slot-machine-jackpot{% endif %}">
+  <div class="machine-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="slots">
+    {% for symbol in reels %}
+      <span class="slot">{{ symbol }}</span>
+    {% endfor %}
+  </div>
+  {% if jackpot %}<div class="machine-label">👑 JACKPOT 👑</div>{% endif %}
+</div>
+
+{% if jackpot %}
+<section class="panel jackpot">
+  <h2>👑 СЕКРЕТНЫЕ ДАННЫЕ СПЛЕТНИ 👑</h2>
+  <p class="win">Джекпот приносит +{{ jackpot_win_amount }} PMC!</p>
+  <p>Ты сорвал джекпот в сплетне «{{ event_question }}»:</p>
+  {% if jackpot_meta is not none %}
+    <pre id="jackpot-meta">{{ jackpot_meta }}</pre>
+  {% endif %}
+</section>
+{% elif small_win %}
+<p class="win">✌️ Два одинаковых символа! Выигрыш: +{{ small_win_amount }} PMC.</p>
+{% else %}
+<p class="muted">Сегодня не повезло. Крути ещё — удача любит смелых! 💅</p>
+{% endif %}
+
+<div class="balance big-balance">Баланс: <strong>{{ balance }} PMC</strong></div>
+<p><a class="button" href="{{ url_for('roulette_page') }}">💖 КРУТИТЬ ЕЩЁ 💖</a></p>
+{% endblock %}

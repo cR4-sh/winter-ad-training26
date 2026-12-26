@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero lobby-hero">
+  <span class="hero-kicker">★ ДОБРО ПОЖАЛОВАТЬ ★</span>
+  <h1>✨ ПРИВЕТУСИК, <span class="glow-text">{{ agent }}</span>! ✨</h1>
+  <p class="hero-text">Крути барабан, делай ставки, депни хату и выбери свой стул. У нас самые няшные коллекторы!!!</p>
+  <div class="balance big-balance">Баланс: <strong>{{ balance }} PMC</strong></div>
+</section>
+
+<div class="grid feature-grid">
+  <section class="tile tile-events">
+    <div class="tile-icon">💬</div>
+    <span class="tile-tag">ХИТ ЧАТОВ</span>
+    <h2>Полимаркет</h2>
+    <p>Замути сплетню, породи хаос и лутайся с толком!!</p>
+    <a class="button" href="{{ url_for('events_page') }}">💬 В ПОЛИМАРКЕТ</a>
+  </section>
+
+  <section class="tile tile-roulette">
+    <div class="tile-icon">🎰</div>
+    <span class="tile-tag">испытание удачи</span>
+    <h2>Слоты 777</h2>
+    <p>Крути барабаны за пикмикоины и выбивай подсказки на полимаркет!</p>
+    <a class="button" href="{{ url_for('roulette_page') }}">🎰 КРУТИТЬ БАРАБАН</a>
+  </section>
+
+  <section class="tile tile-chairs">
+    <div class="tile-icon">🪑</div>
+    <span class="tile-tag">для самых смелых</span>
+    <h2>Стулья</h2>
+    <p>Выбери стул до конца раунда. Один с пикой, а другой … безопасный!! Почувствуй азарт!</p>
+    <a class="button" href="{{ url_for('chairs_page') }}">🪑 ЗАНЯТЬ СТУЛ</a>
+  </section>
+</div>
+{% endblock %}

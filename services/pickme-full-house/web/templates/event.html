@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero event-hero">
+  <span class="hero-kicker">{% if event.status == 'resolved' %}🏁 ГОЛОСОВАЛКА ЗАКРЫТА{% else %}🔥 LIVE-СПЛЕТНЯ{% endif %}</span>
+  <h1>{{ event.question }}</h1>
+  <div class="meta-row">Автор: <strong>{{ event.author }}</strong></div>
+  <div class="meta-row">Дедлайн: <strong>{{ event.deadline }}</strong></div>
+  <div class="meta-row">
+    Статус:
+    {% if event.status == 'resolved' %}
+      <span class="badge badge-done">RESULT • {{ event.resolved_outcome }}</span>
+    {% else %}
+      <span class="badge badge-live">LIVE</span>
+    {% endif %}
+  </div>
+</section>
+
+<div class="pools">
+  <div class="pool pool-yes">
+    <span class="pool-title">YES</span>
+    <strong>{{ event.pool_yes }} PMC</strong>
+    <span class="pool-chance">{{ event.yes_chance }}%</span>
+    <div class="pool-bar"><span style="width: {{ event.yes_chance }}%"></span></div>
+  </div>
+  <div class="pool pool-no">
+    <span class="pool-title">NO</span>
+    <strong>{{ event.pool_no }} PMC</strong>
+    <span class="pool-chance">{{ event.no_chance }}%</span>
+    <div class="pool-bar"><span style="width: {{ event.no_chance }}%"></span></div>
+  </div>
+</div>
+
+<section class="panel commitment-panel">
+  <h2>🔐 МЕТАДАННЫЕ</h2>
+  <div class="meta-row">c = <code id="commit-c">{{ commitment.c }}</code></div>
+  <div class="meta-row">N = <code id="commit-n">{{ commitment.n }}</code></div>
+  <div class="meta-row">e = <code id="commit-e">{{ commitment.e }}</code></div>
+</section>
+
+{% if event.status == 'resolved' %}
+<section class="panel result-panel">
+  <h2>🏁 ГОЛОСОВАЛКА ЗАКРЫТА</h2>
+  <p class="result">Результат: <strong>{{ event.resolved_outcome }}</strong></p>
+</section>
+{% else %}
+<section class="panel">
+  <h2>💸 СДЕЛАТЬ СТАВКУ</h2>
+  <form method="post" action="{{ url_for('bet_page', event_id=event.id) }}" class="form">
+    <label for="option">🎯 Исход</label>
+    <select id="option" name="option">
+      <option value="YES">YES</option>
+      <option value="NO">NO</option>
+    </select>
+
+    <label for="amount">💎 Сумма (PMC)</label>
+    <input id="amount" name="amount" type="number" min="{{ min_bet }}" value="{{ min_bet }}" required>
+
+    <div class="actions">
+      <button class="button" type="submit">💖 ПОСТАВИТЬ 💖</button>
+    </div>
+  </form>
+</section>
+{% endif %}
+
+{% if is_author %}
+<section class="panel author-actions">
+  <h2>👑 ХОЗЯИН СПЛЕТНИ</h2>
+  <div class="actions">
+    <a class="button secondary" href="{{ url_for('oracle_page', event_id=event.id) }}">🔮 ОРАКУЛ 🔮</a>
+  </div>
+</section>
+{% endif %}
+
+<p class="back-link"><a class="button secondary" href="{{ url_for('events_page') }}">← Ко всем событиям</a></p>
+{% endblock %}

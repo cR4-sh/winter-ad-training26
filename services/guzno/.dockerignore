@@ -1,0 +1,10 @@
+.git
+.gitignore
+dist
+docs
+scripts
+deploy
+README.md
+Makefile
+compose.yaml
+*.md

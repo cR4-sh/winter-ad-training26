@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💖 pickme full house 💖</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='14') }}">
+</head>
+<body class="girly-page retro-page">
+  <div class="girly-decorations" aria-hidden="true">
+    <span class="floating-emoji emoji-one">💖</span>
+    <span class="floating-emoji emoji-two">🪑</span>
+    <span class="floating-emoji emoji-three">🎰</span>
+    <span class="floating-emoji emoji-four">👑</span>
+    <span class="floating-emoji emoji-five">💾</span>
+    <span class="floating-emoji emoji-six">🦄</span>
+    <span class="floating-emoji emoji-seven">💎</span>
+    <span class="floating-emoji emoji-eight">🍒</span>
+    <span class="floating-emoji emoji-nine">🎀</span>
+    <span class="floating-emoji emoji-ten">📼</span>
+    <span class="floating-emoji emoji-eleven">🍰</span>
+    <span class="floating-emoji emoji-twelve">🌈</span>
+    <span class="floating-emoji emoji-thirteen">🧸</span>
+    <span class="floating-emoji emoji-fourteen">⭐</span>
+    <span class="floating-emoji emoji-fifteen">🍀</span>
+    <span class="floating-emoji emoji-sixteen">🎁</span>
+    <span class="floating-emoji emoji-seventeen">🐸</span>
+    <span class="floating-emoji emoji-eighteen">💅</span>
+    <span class="floating-emoji emoji-nineteen">🪩</span>
+    <span class="floating-emoji emoji-twenty">🎲</span>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>★ ДОБРО ПОЖАЛОВАТЬ НА PICKME FULL HOUSE ★ СТУЛЬЯ — ГЛАВНОЕ ШОУ СЕЗОНА ★ СЛОТЫ 777 — КРУТИ И СВЕТИСЬ ★ ПОЛИМАРКЕТ — СТАВКИ НА ЧУЖИЕ СУДЬБЫ ★ НЯШКИ КОЛЛЕКТОРЫ★</span>
+      <span>★ ДОБРО ПОЖАЛОВАТЬ НА PICKME FULL HOUSE ★ СТУЛЬЯ — ГЛАВНОЕ ШОУ СЕЗОНА ★ СЛОТЫ 777 — КРУТИ И СВЕТИСЬ ★ ПОЛИМАРКЕТ — СТАВКИ НА ЧУЖИЕ СУДЬБЫ ★ НЯШКИ КОЛЛЕКТОРЫ★</span>
+    </div>
+  </div>
+
+  <div class="site-frame">
+    <header class="topbar girly-header retro-header">
+      <a class="brand girly-title" href="{{ url_for('lobby') if agent else url_for('login') }}">
+        <span class="brand-spark">💖</span>
+        <span class="brand-text">PICKME FULL HOUSE</span>
+        <span class="brand-spark">💖</span>
+      </a>
+      <div class="header-tagline">★ СУПЕР КРУТОЙ КАЗИК ★ СПЛЕТНИ ★ СТАВКИ ★ АЗИНО 777 ★</div>
+    </header>
+
+    <div class="layout{% if agent %} layout-with-sidebar{% endif %}">
+      {% if agent %}
+      <aside class="sidebar">
+        <div class="window sidebar-window">
+          <div class="window-title">МЕНЮ</div>
+          <nav class="nav girly-nav">
+            <a href="{{ url_for('lobby') }}">🏠 Лобби</a>
+            <a href="{{ url_for('events_page') }}">💬 Полимаркет</a>
+            <a href="{{ url_for('roulette_page') }}">🎰 Слоты 777</a>
+            <a href="{{ url_for('chairs_page') }}">🪑 Стулья</a>
+            <a href="{{ url_for('profile_page') }}">💖 Мой профиль</a>
+            <a href="{{ url_for('logout') }}">🐾 Выход</a>
+          </nav>
+        </div>
+
+        <div class="window player-window">
+          <div class="window-title">ИГРОК</div>
+          <div class="player girly-subtitle">💖 {{ agent }}</div>
+          <div class="online-badge">🟢 В СЕТИ!</div>
+        </div>
+
+        <div class="window promo-window">
+          <a class="promo-link" href="{{ url_for('static', filename=ad_banner) }}" target="_blank" rel="noopener">
+            <img class="promo-banner" src="{{ url_for('static', filename=ad_banner) }}" alt="Реклама">
+          </a>
+        </div>
+      </aside>
+      {% endif %}
+
+      <main class="card window main-window">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flashes">
+              {% for category, message in messages %}
+                <div class="flash {{ category }} girly-flash">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <footer class="footer girly-footer retro-footer">
+      <div class="hit-counter">Гостей: <span>6</span><span>7</span><span>6</span><span>7</span></div>
+    </footer>
+  </div>
+</body>
+</html>

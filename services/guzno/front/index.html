@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKUDik</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <section id="login" class="login-shell">
+    <div class="brand-panel">
+      <h1>Advanced solution<br><em>to prevent cheating during exam</em></h1>
+      <img class="hero-meme" src="/camera-students.png" alt="Camera watching students during an exam">
+    </div>
+
+    <form id="loginForm" class="login-card">
+      <h2>Sign in</h2>
+      <label>Username<input id="loginName" autocomplete="username" required placeholder="Enter username"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+      <button type="submit" class="primary">Continue</button>
+      <button type="button" id="showRegister" class="link-button">Create account</button>
+      <div id="loginError" class="form-error"></div>
+    </form>
+
+    <form id="registerForm" class="login-card hidden">
+      <h2>Create account</h2>
+      <label>Username<input id="registerLogin" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._\-]{3,32}" placeholder="Enter username"></label>
+      <label>Display name<input id="registerDisplayName" autocomplete="name" required maxlength="120" placeholder="Operator name"></label>
+      <label>Password<input id="registerPassword" type="password" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="At least 6 characters"></label>
+      <button type="submit" class="primary">Register</button>
+      <button type="button" id="showLogin" class="link-button">Back to sign in</button>
+      <div id="registerError" class="form-error"></div>
+    </form>
+  </section>
+
+  <script src="/login.js"></script>
+</body>
+</html>
